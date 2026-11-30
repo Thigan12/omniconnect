@@ -18,7 +18,7 @@ import {labels,platforms,type Platform,type Conversation,type Message,type Templ
 import './styles.css';
 const platformMarks:Record<Platform,string>={whatsapp:'◔',facebook:'f',instagram:'◎',tiktok:'♪',youtube:'▶'};
 function PlatformIcon({platform,small=false}:{platform:Platform;small?:boolean}){return <span aria-label={labels[platform]} className={`platform ${platform} ${small?'small':''}`}>{platformMarks[platform]}</span>;}
-function Avatar({name}:{name:string}){return <span className={'avatar tone'+name.length%5}>{name.split(' ').map(s=>s[0]).slice(0,2).join('')}</span>;}
+function Avatar({name}:{name?:string}){const n=String(name||'Team member').trim();return <span className={'avatar tone'+n.length%5}>{n.split(/\s+/).map(s=>s[0]).filter(Boolean).slice(0,2).join('').toUpperCase()||'TM'}</span>;}
 function time(ts:number){return new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
 function relative(ts:number){const min=Math.max(0,Math.floor((Date.now()-ts)/60000));return min<1?'Just now':min<60?`${min}m`:min<1440?`${Math.floor(min/60)}h`:new Date(ts).toLocaleDateString();}
 function Empty({title,body}:{title:string;body:string}){return <div className="empty"><Inbox size={34}/><h3>{title}</h3><p>{body}</p></div>;}

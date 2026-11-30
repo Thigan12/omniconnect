@@ -1,7 +1,7 @@
 import type {User as SupabaseUser} from '@supabase/supabase-js';
 import {supabase} from './supabase';
 export type User={uid:string;email?:string;displayName:string};
-export const appUser=(u:SupabaseUser):User=>({uid:u.id,email:u.email,displayName:u.user_metadata.full_name||u.email?.split('@')[0]||'Team member'});
+export const appUser=(u:SupabaseUser):User=>({uid:u.id,email:u.email,displayName:(u.user_metadata?.full_name||u.user_metadata?.name||u.user_metadata?.user_name||u.email?.split('@')[0]||'Team member')});
 export async function signIn(email:string,password:string,register=false){if(!supabase)throw new Error('Supabase is not configured.');const result=register?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;return result.data.session;}
 export async function facebookSignIn(){if(!supabase)return;const {error}=await supabase.auth.signInWithOAuth({provider:'facebook',options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}
 export async function googleSignIn(){if(!supabase)return;const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}
